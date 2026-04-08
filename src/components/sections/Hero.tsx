@@ -1,7 +1,7 @@
+"use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
-import { AuroraBackground } from "@/components/ui/aurora-background";
 
 export function Hero() {
   const { t } = useLanguage();
@@ -9,10 +9,37 @@ export function Hero() {
   const backgroundY = useTransform(scrollY, [0, 1000], ["0%", "50%"]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      <AuroraBackground className="absolute inset-0 z-0 h-full w-full">
-        <div className="hidden" />
-      </AuroraBackground>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-pearl pt-20">
+      {/* Animated Clouds Background */}
+      <motion.div 
+        style={{ y: backgroundY }}
+        className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply"
+      >
+        <motion.div
+          animate={{
+            x: ["-20%", "20%", "-20%"],
+            y: ["-10%", "10%", "-10%"],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute top-0 left-0 w-[150%] h-[150%] bg-gradient-to-tr from-sage-light/60 via-transparent to-sage/40 rounded-full blur-[100px]"
+        />
+        <motion.div
+          animate={{
+            x: ["20%", "-20%", "20%"],
+            y: ["10%", "-10%", "10%"],
+          }}
+          transition={{
+            duration: 25,
+            repeat: Infinity,
+            ease: "linear"
+          }}
+          className="absolute -bottom-[20%] -right-[20%] w-[120%] h-[120%] bg-gradient-to-bl from-gold-light/30 via-transparent to-sage-dark/20 rounded-full blur-[120px]"
+        />
+      </motion.div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
         <motion.div
